@@ -10,6 +10,8 @@ vim.keymap.set("n", "<leader>wa", "<cmd>wa<CR>", { silent = true, desc = "Save a
 vim.keymap.set("n", "<C-e>", function() cinnamon.scroll("5<C-e>") end, { silent = true, desc = "Smooth scroll down 5 lines" })
 vim.keymap.set("n", "<C-y>", function() cinnamon.scroll("5<C-y>") end, { silent = true, desc = "Smooth scroll up 5 lines" })
 vim.keymap.set({ 'n', 'x' }, '<M-c>', '"+y', { noremap = true, silent = true, desc = 'Copy to clipboard' })
+vim.keymap.set("n", "<C-o>", 'O', { silent = true, desc = "Insert a new line above" })
+vim.keymap.set("i", "<M-BS>", '<C-w>', { silent = true, desc = "Remove whole word" })
 
 -- Move current line up/down
 vim.keymap.set("n", "<A-j>", ":m .+1<CR>==", { silent = true, desc = "Move line down" })
@@ -48,10 +50,10 @@ vim.keymap.set("n", "<leader>ff", "<CMD>Telescope find_files<CR>", { silent = tr
 vim.keymap.set("n", "<leader>fg", "<CMD>Telescope live_grep<CR>", { silent = true, desc = "Live grep" })
 
 -- Buffer
-vim.keymap.set("n", "<leader>bd", "<CMD>bd<CR>", { silent = true, desc = "Close current buffer" })
+vim.keymap.set("n", "<S-w>", "<CMD>bd<CR>", { silent = true, desc = "Close current buffer" })
 vim.keymap.set("n", "<S-n>", "<CMD>bnext<CR>", { silent = true, desc = "Next buffer" })
 vim.keymap.set("n", "<S-p>", "<CMD>bprev<CR>", { silent = true, desc = "Previous buffer" })
-vim.keymap.set("n", "<leader>bo", "<CMD>BufferLineCloseOthers<CR>", { silent = true, desc = "Close other buffer" })
+vim.keymap.set("n", "<S-o>", "<CMD>BufferLineCloseOthers<CR>", { silent = true, desc = "Close other buffer" })
 
 -- LSP
 local function optimize_import()
@@ -64,7 +66,7 @@ local function optimize_import()
 	})
 end
 vim.keymap.set("n", "<leader>gd", vim.lsp.buf.definition, { silent = true, desc = "Go to definition" })
-vim.keymap.set("n", "<leader>gr", vim.lsp.buf.references, { silent = true, desc = "Go to reference" })
+vim.keymap.set("n", "<leader>gr", require('telescope.builtin').lsp_references, { silent = true, desc = "Go to references" })
 vim.keymap.set("n", "<leader>gi", vim.lsp.buf.implementation, { silent = true, desc = "Go to implementation" })
 vim.keymap.set({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, { silent = true, desc = "Code action" })
 vim.keymap.set("n", "K", vim.lsp.buf.hover, { silent = true, desc = "Hover" })
@@ -96,3 +98,6 @@ vim.keymap.set('n', '<leader>gxt', "<CMD>GitConflictChooseTheirs<CR>", { silent 
 vim.keymap.set('n', '<leader>gxb', "<CMD>GitConflictChooseBoth<CR>", { silent = true, desc = "Select both changes" })
 vim.keymap.set('n', '<leader>gxz', "<CMD>GitConflictChooseNone<CR>", { silent = true, desc = "Select none of the changes" })
 vim.keymap.set('n', '<leader>gxl', "<CMD>GitConflictListQf<CR>", { silent = true, desc = "Get all conflict to quickfix" })
+
+-- Claude
+vim.keymap.set('n', '<leader>cc', '<cmd>ClaudeCode<CR>', { desc = 'Toggle Claude Code' })

@@ -57,7 +57,22 @@ return {
 			},
 		})
 
+		-- Python LSP
+		vim.lsp.config("basedpyright", {
+			capabilities = capabilities,
+			settings = {
+				basedpyright = {
+					analysis = {
+						typeCheckingMode = "standard", -- "off", "basic", "standard", "strict"
+						autoSearchPaths = true,
+						useLibraryCodeForTypes = true,
+						diagnosticMode = "workspace",
+					},
+				},
+			},
+		})
+
 		-- Enable LSP servers
-		vim.lsp.enable({ "lua_ls", "gopls", "ts_ls", "eslint", "rust-analyzer" })
+		vim.lsp.enable({ "lua_ls", "gopls", "ts_ls", "eslint", "rust-analyzer", "basedpyright" })
 	end,
 }

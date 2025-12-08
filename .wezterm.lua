@@ -34,21 +34,22 @@ config.mouse_bindings = {
 
 -- Binding clipboard to neovim
 config.keys = {
-    {
-        key = 'c',
-        mods = 'CMD',
-        action = wezterm.action_callback(function(window, pane)
-            local process = pane:get_foreground_process_name() or ''
-            if process:match("nvim") then
-                window:perform_action(wezterm.action.SendKey{ key = '"', mods = '' }, pane)
-                window:perform_action(wezterm.action.SendKey{ key = '+', mods = '' }, pane)
-                window:perform_action(wezterm.action.SendKey{ key = 'y', mods = '' }, pane)
-            else
-                window:perform_action(wezterm.action{ CopyTo = 'ClipboardAndPrimarySelection' })
-            end
-        end),
-    },
-    { key = 'v', mods = 'CMD', action = wezterm.action{ PasteFrom = 'Clipboard' } },
+	{
+		key = "c",
+		mods = "CMD",
+		action = wezterm.action_callback(function(window, pane)
+			local process = pane:get_foreground_process_name() or ""
+			if process:match("nvim") then
+				window:perform_action(wezterm.action.SendKey({ key = '"', mods = "" }), pane)
+				window:perform_action(wezterm.action.SendKey({ key = "+", mods = "" }), pane)
+				window:perform_action(wezterm.action.SendKey({ key = "y", mods = "" }), pane)
+			else
+				window:perform_action(wezterm.action({ CopyTo = "ClipboardAndPrimarySelection" }))
+			end
+		end),
+	},
+	{ key = "v", mods = "CMD", action = wezterm.action({ PasteFrom = "Clipboard" }) },
+	{ key = "k", mods = "CMD", action = wezterm.action.ClearScrollback("ScrollbackAndViewport") },
 }
 
 config.window_background_opacity = 0.8

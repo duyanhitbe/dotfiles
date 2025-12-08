@@ -13,6 +13,7 @@ return {
 					"ts_ls",
 					"eslint",
 					"rust-analyzer",
+					"basedpyright",
 				},
 			})
 		end,
@@ -27,6 +28,7 @@ return {
 					"goimports",
 					"eslint_d",
 					"rustfmt",
+					"ruff",
 				},
 			})
 		end,

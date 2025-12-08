@@ -37,3 +37,5 @@ eval "$(starship init zsh)"
 
 source <(ng completion script)
 source ~/.zshrc.alias
+
+. "$HOME/.local/bin/env"

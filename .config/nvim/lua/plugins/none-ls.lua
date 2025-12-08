@@ -32,9 +32,11 @@ return {
 					}),
 					null_ls.builtins.formatting.goimports,
 					null_ls.builtins.formatting.rustfmt,
+					null_ls.builtins.formatting.ruff, -- Python formatter
 
 					-- Linter - Shows additional diagnostics
 					require("none-ls.diagnostics.eslint_d"),
+					null_ls.builtins.diagnostics.ruff, -- Python linter
 				},
 			})
 		end,
