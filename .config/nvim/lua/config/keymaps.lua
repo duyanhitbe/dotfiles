@@ -12,6 +12,7 @@ vim.keymap.set("n", "<C-y>", function() cinnamon.scroll("5<C-y>") end, { silent 
 vim.keymap.set({ 'n', 'x' }, '<M-c>', '"+y', { noremap = true, silent = true, desc = 'Copy to clipboard' })
 vim.keymap.set("n", "<C-o>", 'O', { silent = true, desc = "Insert a new line above" })
 vim.keymap.set("i", "<M-BS>", '<C-w>', { silent = true, desc = "Remove whole word" })
+vim.keymap.set("n", "<leader>r", '<cmd>checktime<CR>', { silent = true, desc = "Restart terminal" })
 
 -- Move current line up/down
 vim.keymap.set("n", "<A-j>", ":m .+1<CR>==", { silent = true, desc = "Move line down" })
