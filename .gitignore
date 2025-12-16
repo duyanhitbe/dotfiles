@@ -9,3 +9,4 @@
 .config/uv
 .config/git
 .config/tmuxinator
+.config/tmux

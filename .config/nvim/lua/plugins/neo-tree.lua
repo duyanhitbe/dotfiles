@@ -14,7 +14,6 @@ return {
 					position = "right",
 				},
 				event_handlers = {
-
 					{
 						event = "file_open_requested",
 						handler = function()
@@ -26,6 +25,11 @@ return {
 					filtered_items = {
 						hide_dotfiles = false,
 						hide_gitignored = false,
+						hide_by_name = {
+							".git",
+							"node_modules",
+							"dist",
+						},
 					},
 					follow_current_file = {
 						enabled = true,

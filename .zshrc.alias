@@ -6,6 +6,7 @@ alias mobile_service="echo 'http://$(myip):4301'"
 alias n="nvim"
 alias ls="eza --icons=always -a"
 alias cd="z"
+alias cat="bat"
 
 # Load environment from a dotfile
 function load() {

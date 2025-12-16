@@ -47,8 +47,25 @@ vim.keymap.set("n", "<leader>-", "<cmd>split<CR>", { silent = true, desc = "Spli
 vim.keymap.set("n", "<leader>e", ":Neotree toggle<CR>", { silent = true, desc = "Toggle file explorer" })
 
 -- Telescope
-vim.keymap.set("n", "<leader>ff", "<CMD>Telescope find_files<CR>", { silent = true, desc = "Find files" })
-vim.keymap.set("n", "<leader>fg", "<CMD>Telescope live_grep<CR>", { silent = true, desc = "Live grep" })
+local find_files = function()
+    require("telescope.builtin").find_files({
+        hidden = true,
+        no_ignore = true,
+        no_ignore_parent = true,
+    })
+end
+local live_grep = function()
+    require("telescope.builtin").live_grep({
+        additional_args = {
+            "--hidden",
+            "--no-ignore",
+            "--glob", "!node_modules/**",
+            "--glob", "!dist/**",
+        },
+    })
+end
+vim.keymap.set("n", "<leader>ff", find_files, { silent = true, desc = "Find files" })
+vim.keymap.set("n", "<leader>fg", live_grep, { silent = true, desc = "Live grep" })
 
 -- Buffer
 vim.keymap.set("n", "<S-w>", "<CMD>bd<CR>", { silent = true, desc = "Close current buffer" })
@@ -66,17 +83,24 @@ local function optimize_import()
 		},
 	})
 end
+local function hover()
+    vim.lsp.buf.hover({
+        border = "rounded",
+    })
+end
 vim.keymap.set("n", "<leader>gd", vim.lsp.buf.definition, { silent = true, desc = "Go to definition" })
 vim.keymap.set("n", "<leader>gr", require('telescope.builtin').lsp_references, { silent = true, desc = "Go to references" })
-vim.keymap.set("n", "<leader>gi", vim.lsp.buf.implementation, { silent = true, desc = "Go to implementation" })
+vim.keymap.set("n", "<leader>gi", require("telescope.builtin").lsp_implementations, { silent = true, desc = "Go to implementation" })
 vim.keymap.set({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, { silent = true, desc = "Code action" })
-vim.keymap.set("n", "K", vim.lsp.buf.hover, { silent = true, desc = "Hover" })
 vim.keymap.set("n", "<leader>i", vim.lsp.buf.format, { silent = true, desc = "Format" })
 vim.keymap.set("n", "<leader>o", optimize_import, { silent = true, desc = "Optimize import" })
+vim.keymap.set("n", "K", hover, { silent = true, desc = "Hover" })
+vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, { silent = true, desc = "Rename" })
 
 -- Lazy tools
 vim.keymap.set("n", "<leader>lg", "<CMD>LazyGit<CR>", { silent = true, desc = "Open LazyGit" })
 vim.keymap.set("n", "<leader>ll", "<CMD>Lazy<CR>", { silent = true, desc = "Open LazyVim" })
+vim.keymap.set("n", "<leader>ls", "<cmd>LazySql<CR>", { desc = "Toggle LazySql", noremap = true, silent = true })
 
 -- Debugger
 vim.keymap.set('n', '<leader>dc', function() require('dap').continue() end, { silent = true, desc = "Debug" })

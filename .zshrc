@@ -8,18 +8,6 @@ for plugin in zsh-syntax-highlighting zsh-autosuggestions; do
   fi
 done
 
-# Add deno completions to search path
-if [[ ":$FPATH:" != *":/Users/doba/.zsh/completions:"* ]]; then export FPATH="/Users/doba/.zsh/completions:$FPATH"; fi
-source ~/.nvm/nvm.sh
-
-# bun completions
-[ -s "/Users/doba/.bun/_bun" ] && source "/Users/doba/.bun/_bun"
-
-#THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
-export SDKMAN_DIR="$HOME/.sdkman"
-[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
-. "/Users/doba/.deno/env"
-
 # The following lines have been added by Docker Desktop to enable Docker CLI completions.
 fpath=(/Users/doba/.docker/completions $fpath)
 autoload -Uz compinit
@@ -35,7 +23,17 @@ eval "$(pyenv virtualenv-init -)"
 eval "$(zoxide init zsh)"
 eval "$(starship init zsh)"
 
-source <(ng completion script)
-source ~/.zshrc.alias
+# ----------------------
+# fzf
+# ----------------------
 
-. "$HOME/.local/bin/env"
+# Homebrew (macOS / Linuxbrew)
+if command -v brew >/dev/null 2>&1; then
+  FZF_BASE="$(brew --prefix fzf 2>/dev/null)"
+fi
+
+
+source ~/.nvm/nvm.sh
+source ~/.zshrc.alias
+source <(ng completion script)
+source ~/.fzf

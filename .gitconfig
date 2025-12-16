@@ -1,11 +1,12 @@
 [user]
-	name = Duy Anh
-	email = duyanh.it.work@gmail.com
+	name = dobadev
+	email = duyanh.nguyen@mail.finviet.com.vn
 [init]
 	defaultBranch = main
 [core]
 	excludesfile = /Users/doba/.gitignore_global
 	autocrlf = input
+	pager = delta
 [difftool "sourcetree"]
 	cmd = opendiff \"$LOCAL\" \"$REMOTE\"
 	path = 
@@ -28,3 +29,14 @@
 
 [push]
 	autoSetupRemote = true
+[credential]
+	helper = cache
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
+    side-by-side = true
+    line-numbers = true
+	syntax-theme = Catppuccin Macchiato
+[merge]
+	conflictStyle = zdiff3
